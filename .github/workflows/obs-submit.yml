@@ -115,16 +115,22 @@ jobs:
         run: |
           set -euo pipefail
           cd obs-pkg
+          # osc marks stale results with an asterisk while OBS schedules the new revision.
+          pending='broken|blocked|scheduled|building|dispatching|signing|\*[[:space:]]*$'
           for i in $(seq 1 60); do
             out="$(osc results)"
             echo "$out"
-            if ! grep -qE "broken|blocked|scheduled|building|dispatching|signing|finished\*" <<<"$out"; then
+            if ! grep -qE "$pending" <<<"$out"; then
               break
             fi
             sleep 20
           done
           echo "$out"
-          if grep -qE "failed|broken|unresolvable" <<<"$out"; then
+          if grep -qE "$pending" <<<"$out"; then
+            echo "Timed out waiting for current OBS build results" >&2
+            exit 1
+          fi
+          if grep -qE "failed|unresolvable" <<<"$out"; then
             echo "OBS build did not succeed, see log above" >&2
             exit 1
           fi

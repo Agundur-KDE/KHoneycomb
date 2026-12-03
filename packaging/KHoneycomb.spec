@@ -3,7 +3,7 @@
 %endif
 
 Name:           khoneycomb
-Version:        0.3.0
+Version:        0.3.1
 Release:        1%{?dist}
 Summary:        KDE Plasma 6 application launcher widget, a honeycomb of hexagons
 
@@ -15,7 +15,6 @@ BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  gettext
 BuildRequires:  qt6-base-devel
-BuildRequires:  qt6-declarative-devel
 BuildRequires:  kf6-extra-cmake-modules
 BuildRequires:  kf6-ki18n-devel
 
@@ -82,6 +81,9 @@ fi
 %{_datadir}/locale/*/LC_MESSAGES/plasma_applet_de.agundur.khoneycomb.mo
 
 %changelog
+* Thu Dec 03 2026 Alec <info@agundur.de> - 0.3.1
+- Remove unused Qt Declarative build dependency.
+
 * Tue Oct 20 2026 Alec <info@agundur.de> - 0.3.0
 - Portable widget backups with custom icons and background images
 - Dedicated Backup settings page and Python 3 runtime dependency
