@@ -111,14 +111,15 @@ jobs:
         # does not trigger OBS to re-run the obs_scm service on its own.
         run: osc api -X POST "/source/home:Agundur/KHoneycomb?cmd=runservice"
 
-      - name: Wait for OBS build to settle
+      - name: Wait for Tumbleweed RPM builds
         run: |
           set -euo pipefail
           cd obs-pkg
+          # The release uploads only Tumbleweed RPMs.
           # osc marks stale results with an asterisk while OBS schedules the new revision.
           pending='broken|blocked|scheduled|building|dispatching|signing|\*[[:space:]]*$'
           for i in $(seq 1 60); do
-            out="$(osc results)"
+            out="$(osc results --repo openSUSE_Tumbleweed)"
             echo "$out"
             if ! grep -qE "$pending" <<<"$out"; then
               break
